@@ -8,7 +8,7 @@ public class StvaranjeDobrih : MonoBehaviour
 {
     [SerializeField] private GameObject[] PrefabSpawnera;
     [SerializeField] float vrijemeSpawna;
-    [SerializeField] Vector3 pozicijaSpawner= new Vector3(16, 0.65f, -4.63f);
+    [SerializeField] Vector3 pozicijaSpawner= new Vector3(16, 0.9f, -4.63f);
 
     [Header("Šansa za dobar model")]
     [Tooltip("Šansa (0-1) za DobarModel ako u prvoj sobi nisi skupio ništa.")]

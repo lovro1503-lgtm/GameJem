@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class LansiranjeObjekta : MonoBehaviour
 {
     [SerializeField] private Transform kamera;
     [SerializeField] private float snaga = 10f;
+    [SerializeField] private GameObject skriptaZaRuke;
 
     private Collider zona;
 
@@ -18,7 +20,8 @@ public class LansiranjeObjekta : MonoBehaviour
     {
         if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
             return;
-
+        
+        skriptaZaRuke.GetComponent<Animacijaruku>().Zamijeni();
         Collider[] pogodeni = Physics.OverlapBox(zona.bounds.center, zona.bounds.extents, zona.transform.rotation);
 
         foreach (Collider pogodak in pogodeni)

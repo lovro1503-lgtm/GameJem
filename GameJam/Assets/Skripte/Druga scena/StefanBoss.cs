@@ -21,7 +21,13 @@ public class StefanBoss : MonoBehaviour
     [SerializeField] private GameObject porazPanel;
     [SerializeField] private UnityEngine.UI.Button gumbPrvaSoba;
     [SerializeField] private UnityEngine.UI.Button gumbPonovno;
+    [SerializeField] private GameObject rukice;
 
+    [Header("Zvukovi")]
+    [SerializeField] private AudioSource audioIzvor;
+    [SerializeField] private AudioClip[] zvukoviDmg;
+    [SerializeField] private AudioClip[] zvukoviHeal;
+    
     private int zivoti;
     private float preostaloVrijeme;
     private Coroutine aktivniOblacic;
@@ -45,6 +51,14 @@ public class StefanBoss : MonoBehaviour
 
         StartCoroutine(Odbrojavanje());
     }
+    
+    private void PustiNasumicniZvuk(AudioClip[] niz)
+    {
+        if (niz.Length == 0)
+            return;
+
+        audioIzvor.PlayOneShot(niz[Random.Range(0, niz.Length)]);
+    }
 
     public void DmgStefan()
     {
@@ -53,7 +67,8 @@ public class StefanBoss : MonoBehaviour
 
         zivoti--;
         OsvjeziHud();
-        PrikaziOblacic(oblaciciDmg);
+        //PrikaziOblacic(oblaciciDmg);
+        PustiNasumicniZvuk(zvukoviDmg);
 
         if (zivoti == 0)
             Pobjeda();
@@ -66,7 +81,8 @@ public class StefanBoss : MonoBehaviour
 
         zivoti = Mathf.Min(zivoti + 1, maksZivota);
         OsvjeziHud();
-        PrikaziOblacic(oblaciciHeal);
+        //PrikaziOblacic(oblaciciHeal);
+        PustiNasumicniZvuk(zvukoviHeal);
     }
 
     private IEnumerator Odbrojavanje()
@@ -92,7 +108,7 @@ public class StefanBoss : MonoBehaviour
             ProbajPonovno();
             return;
         }
-
+        
         hud.SetActive(false);
         spawner.enabled = false;
         igrac.canMove = false;
@@ -153,6 +169,7 @@ public class StefanBoss : MonoBehaviour
     
     private void Pobjeda()
     {
+        rukice.SetActive(false);
         hud.SetActive(false);
         spawner.enabled = false;
         traka.SetActive(false);

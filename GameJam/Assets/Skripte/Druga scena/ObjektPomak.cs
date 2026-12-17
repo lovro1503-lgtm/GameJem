@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class ObjektPomak : MonoBehaviour
 {
-    [SerializeField] private Vector3 tockaA;
-    [SerializeField] private Vector3 tockaB;
+    [SerializeField] private Vector3 tockaA=new Vector3(16,0.9f,-4.63f);
+    [SerializeField] private Vector3 tockaB=new Vector3(5,0.9f,-4.63f);
     [SerializeField] private float brzina = 2f;
     [SerializeField] private float cekanjeNaKraju = 1f;
 

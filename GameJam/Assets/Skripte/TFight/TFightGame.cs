@@ -5,11 +5,7 @@ using UnityEngine.Events;
 
 namespace TFight
 {
-    /// <summary>
-    /// Glavna skripta mini igre Tomislav Fight.
-    /// Igrač slaže razbacane dijelove koda u slotove; kad je linija točna, ispiše se u konzoli,
-    /// boss primi udarac (promijeni sličicu) i kreće sljedeći level.
-    /// </summary>
+
     public class TFightGame : MonoBehaviour
     {
         [Header("Leveli")]
@@ -77,6 +73,11 @@ namespace TFight
         [Header("Eventi")]
         public UnityEvent<int> onLevelCompleted;
         public UnityEvent onFightWon;
+        
+        [Header("Zvukovi")]
+        [SerializeField] private AudioSource audioIzvor;
+        [Tooltip("Tri zvuka, redom: level 1, level 2, level 3.")]
+        [SerializeField] private AudioClip[] zvukoviUdarca = new AudioClip[3];
 
         public RectTransform PiecesArea => piecesArea;
         public RectTransform DragLayer => dragLayer;
@@ -91,11 +92,19 @@ namespace TFight
         private void Awake()
         {
             if (restartButton != null) restartButton.onClick.AddListener(RestartFight);
+            if (audioIzvor == null) audioIzvor = GetComponent<AudioSource>();
         }
 
         private void Start()
         {
             RestartFight();
+        }
+        private void PustiZvukUdarca(int indeks)
+        {
+            if (indeks < 0 || indeks >= zvukoviUdarca.Length || zvukoviUdarca[indeks] == null)
+                return;
+
+            audioIzvor.PlayOneShot(zvukoviUdarca[indeks]);
         }
 
         public void RestartFight()
@@ -174,6 +183,7 @@ namespace TFight
             yield return TypeToConsole(levels[CurrentLevel].completedCode);
 
             SetBossStage(CurrentLevel + 1);
+            PustiZvukUdarca(CurrentLevel);
             yield return ShakeBoss();
             onLevelCompleted?.Invoke(CurrentLevel);
 
