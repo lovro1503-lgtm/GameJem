@@ -49,9 +49,20 @@ public class StvaranjeDobrih : MonoBehaviour
         while (true)
         {
             GameObject model = OdaberiModel();
-            Instantiate(model,pozicijaSpawner,model.transform.rotation);
+            stvoreni.Add(Instantiate(model,pozicijaSpawner,model.transform.rotation));
             yield return new WaitForSeconds(vrijemeSpawna);
         }
+    }
+
+    // Svi objekti koje je spawner stvorio (već uništeni postaju null i preskaču se).
+    private readonly List<GameObject> stvoreni = new List<GameObject>();
+
+    /// <summary>Uništi sve projektile koje je spawner stvorio (npr. kad pobijediš Stefana).</summary>
+    public void UnistiSveProjektile()
+    {
+        foreach (GameObject objekt in stvoreni)
+            if (objekt != null) Destroy(objekt);
+        stvoreni.Clear();
     }
 
     private void OnDisable()

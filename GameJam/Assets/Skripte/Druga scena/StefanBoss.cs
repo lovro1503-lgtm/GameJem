@@ -17,6 +17,7 @@ public class StefanBoss : MonoBehaviour
     [SerializeField] private GameObject traka;
     [SerializeField] private PMDrugiDio igrac;
     [SerializeField] private GameObject ZaCinematik;
+    [SerializeField] private GameObject tablica;
     [Header("Poraz")]
     [SerializeField] private GameObject porazPanel;
     [SerializeField] private UnityEngine.UI.Button gumbPrvaSoba;
@@ -27,6 +28,7 @@ public class StefanBoss : MonoBehaviour
     [SerializeField] private AudioSource audioIzvor;
     [SerializeField] private AudioClip[] zvukoviDmg;
     [SerializeField] private AudioClip[] zvukoviHeal;
+    [SerializeField] private GameObject zvukic;
     
     private int zivoti;
     private float preostaloVrijeme;
@@ -48,7 +50,7 @@ public class StefanBoss : MonoBehaviour
         SakrijOblacice();
         hud.SetActive(true);
         OsvjeziHud();
-
+        zvukic.SetActive(true);
         StartCoroutine(Odbrojavanje());
     }
     
@@ -169,9 +171,11 @@ public class StefanBoss : MonoBehaviour
     
     private void Pobjeda()
     {
+        tablica.SetActive(true);
         rukice.SetActive(false);
         hud.SetActive(false);
         spawner.enabled = false;
+        if (spawner is StvaranjeDobrih stvaranje) stvaranje.UnistiSveProjektile();
         traka.SetActive(false);
         igrac.canMove = true;
         ZaCinematik.SetActive(true);

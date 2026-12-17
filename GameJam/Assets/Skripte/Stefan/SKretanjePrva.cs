@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class SKretanjePrva : MonoBehaviour
 {
@@ -24,7 +25,10 @@ public class SKretanjePrva : MonoBehaviour
         new Tocka { pozicija = new Vector2(1.5f, -8f) },
     };
 
+    [SerializeField] private Canvas skupljeniObjekti;
     [SerializeField] private MonoBehaviour pMov;
+    [SerializeField] private GameObject zaSkupit;
+    [SerializeField] private GameObject zvukic;
 
     // Postavlja StefanBoss kad se igrač nakon poraza vrati u prvu sobu: uvod se tada preskače.
     public static bool preskociUvod;
@@ -43,6 +47,7 @@ public class SKretanjePrva : MonoBehaviour
     {
         if (preskociUvod)
         {
+            skupljeniObjekti.enabled = true;
             pMov.enabled = true;
             Destroy(gameObject);
             return;
@@ -81,6 +86,9 @@ public class SKretanjePrva : MonoBehaviour
             vrijeme += Time.deltaTime;
             yield return null;
         }
+        zvukic.SetActive(true);
+        zaSkupit.SetActive(true);
+        skupljeniObjekti.enabled = true;
         pMov.enabled = true;
         Destroy(gameObject);
         

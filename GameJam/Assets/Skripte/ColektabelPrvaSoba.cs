@@ -16,7 +16,7 @@ public class ColektabelPrvaSoba : MonoBehaviour
     {
         skupljeno = counter;
         ukupnoZaSkupit = kolikoZaSkupit;
-        Counter.text = $"Skupio si {counter} / {kolikoZaSkupit} stvari";
+        Counter.text = $"Skupi znanje i vještine za srušiti vlast \n Skupio si {counter} / {kolikoZaSkupit} stvari";
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -24,7 +24,7 @@ public class ColektabelPrvaSoba : MonoBehaviour
         {
             counter++;
             skupljeno = counter;
-            Counter.text = $"Skupio si {counter} / {kolikoZaSkupit} stvari";
+            Counter.text = $"Skupi znanje i vještine za srušiti vlast \nSkupio si {counter} / {kolikoZaSkupit} stvari";
             Destroy(other.gameObject);
         }
     }

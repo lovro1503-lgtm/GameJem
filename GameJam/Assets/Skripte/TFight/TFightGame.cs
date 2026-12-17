@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace TFight
 {
@@ -79,6 +80,8 @@ namespace TFight
         [Tooltip("Tri zvuka, redom: level 1, level 2, level 3.")]
         [SerializeField] private AudioClip[] zvukoviUdarca = new AudioClip[3];
 
+        [SerializeField] private AudioClip zvukNaPocetku;
+
         public RectTransform PiecesArea => piecesArea;
         public RectTransform DragLayer => dragLayer;
         public int CurrentLevel { get; private set; }
@@ -98,6 +101,7 @@ namespace TFight
         private void Start()
         {
             RestartFight();
+            audioIzvor.PlayOneShot(zvukNaPocetku);
         }
         private void PustiZvukUdarca(int indeks)
         {
@@ -224,7 +228,8 @@ namespace TFight
             if (hintText != null) hintText.text = "";
             if (levelText != null) levelText.text = "";
             SetFeedback("", Color.white);
-            if (winPanel != null) winPanel.SetActive(true);
+           // Scena nakon
+           SceneManager.LoadScene(4);
             onFightWon?.Invoke();
         }
 
