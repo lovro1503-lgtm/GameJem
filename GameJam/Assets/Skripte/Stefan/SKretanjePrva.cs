@@ -25,7 +25,14 @@ public class SKretanjePrva : MonoBehaviour
     };
 
     [SerializeField] private MonoBehaviour pMov;
-    
+
+    // Postavlja StefanBoss kad se igrač nakon poraza vrati u prvu sobu: uvod se tada preskače.
+    public static bool preskociUvod;
+
+    // Projekt ima isključen Domain Reload, pa static treba ručno resetirati na svakom pokretanju igre.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetirajStatic() => preskociUvod = false;
+
     private void Awake()
     {
         if (audioIzvor == null)
@@ -34,6 +41,12 @@ public class SKretanjePrva : MonoBehaviour
 
     private void Start()
     {
+        if (preskociUvod)
+        {
+            pMov.enabled = true;
+            Destroy(gameObject);
+            return;
+        }
         StartCoroutine(Kreni());
     }
 

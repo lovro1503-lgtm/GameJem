@@ -7,6 +7,10 @@ TagManager:
   - StvariZaSkupljat
   - ZaSkupit
   - Prolaz
+  - Unisti
+  - StefanBoss
+  - DobarModel
+  - LosModel
   layers:
   - Default
   - TransparentFX

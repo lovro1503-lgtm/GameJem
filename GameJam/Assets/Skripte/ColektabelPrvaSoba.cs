@@ -8,8 +8,14 @@ public class ColektabelPrvaSoba : MonoBehaviour
     public int counter;
     [SerializeField] int kolikoZaSkupit;
 
+    // Static = vrijednost ostaje i kad se učita druga scena (koristi je StvaranjeDobrih).
+    public static int skupljeno;
+    public static int ukupnoZaSkupit;
+
     void Start()
     {
+        skupljeno = counter;
+        ukupnoZaSkupit = kolikoZaSkupit;
         Counter.text = $"Skupio si {counter} / {kolikoZaSkupit} stvari";
     }
     private void OnTriggerEnter(Collider other)
@@ -17,6 +23,7 @@ public class ColektabelPrvaSoba : MonoBehaviour
         if (other.CompareTag("ZaSkupit"))
         {
             counter++;
+            skupljeno = counter;
             Counter.text = $"Skupio si {counter} / {kolikoZaSkupit} stvari";
             Destroy(other.gameObject);
         }
