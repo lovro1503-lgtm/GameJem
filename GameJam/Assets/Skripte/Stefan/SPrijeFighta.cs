@@ -7,6 +7,7 @@ public class SPrijeFighta : MonoBehaviour
     [SerializeField] private float brzina = 3f;
     [SerializeField] private float kutZakretanja = 15f;
     [SerializeField] private float frekvencija = 4f;
+    [SerializeField] private GameObject modelS;
 
     private void Start()
     {
@@ -33,6 +34,7 @@ public class SPrijeFighta : MonoBehaviour
             yield return null;
         }
 
+        modelS.transform.Rotate(0f, 180, 0);
         transform.rotation = pocetnaRotacija;
     }
 }
